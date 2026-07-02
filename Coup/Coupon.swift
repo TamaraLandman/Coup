@@ -8,7 +8,7 @@
 import Foundation
 import SwiftData
 
-@available(iOS 18.0, macOS 15.0, *)
+
 @Model
 class Coupon {
     var expDate: Date
@@ -21,13 +21,30 @@ class Coupon {
         
     }
 }
-@available(iOS 18.0, macOS 15.0, *)
+@available(iOS 26, *)
+
 @Model
 class GiftCard: Coupon {
     var amount: Double
     
     init(expDate: Date, companyName: String, amount: Double) {
         self.amount = amount
+        super.init(expDate: expDate, companyName: companyName)
+        
+    }
+        
+    
+}
+
+
+@available(iOS 26, *)
+
+@Model
+class PromoCode: Coupon {
+    var percentDiscount: Double
+    
+    init(expDate: Date, companyName: String, percentDiscount: Double) {
+        self.percentDiscount = percentDiscount / 100
         super.init(expDate: expDate, companyName: companyName)
         
     }
