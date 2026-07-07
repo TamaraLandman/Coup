@@ -29,14 +29,18 @@ struct ContentView: View {
                     .offset(y: 10)
             }
             
+            .sheet(isPresented: $showNewCoup) {
+                NewCoupView(companyName: "", expDate: .now)
+            }
         
         }
-        if showNewCoup{
-            NewCoupView(companyName: "", expDate: .now)
+            
+//        if showNewCoup{
+//            NewCoupView(companyName: "", expDate: .now)
         }
         
     }
-}
+//}
 
 
 
