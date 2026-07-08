@@ -1,4 +1,4 @@
-# COUP - The One Home For All Promotions
+# Coup - The One Home For All Promotions
 
 Coup is an iOS app that allows users to store giftcards, promo codes, and other promotions all in one place. Coup also notifies users before their promotion expires, 
 ensuring they never lose money because of a missed deadline/
@@ -29,4 +29,3 @@ Tamara Landman
 
 ## Version History
 
-* n/a
