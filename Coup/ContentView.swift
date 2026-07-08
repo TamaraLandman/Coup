@@ -8,43 +8,52 @@
 import SwiftUI
 import SwiftData
 
-struct ContentView: View {
+struct
+ContentView: View {
     @State var showNewCoup: Bool = false
+    @State var couponList: [Coupon] = []
+    
     
     var body: some View {
-        VStack{
-            Text("Welcome to Coup")
-                .font(.system(size:40))
-            //.fontWeight(.black)
-            Spacer()
-            Button {
-                self.showNewCoup = true
-            } label: {
-                Image(systemName: "plus")
-                    .font(.largeTitle)
-                    .foregroundStyle(.white)
-                    .padding(50)
-                    .background(Color.blue)
-                    .clipShape(Circle())
-                    .offset(y: 10)
+        TabView {
+            // Pass the data down to the display view
+            CouponsView(couponList: $couponList)
+                .tabItem {
+                    Label("My Coupons", systemImage: "ticket")
+                }
+            VStack{
+                Text("Welcome to Coup")
+                    .font(.system(size:40))
+                //.fontWeight(.black)
+                Spacer()
+                Button {
+                    self.showNewCoup = true
+                } label: {
+                    Image(systemName: "plus")
+                        .font(.largeTitle)
+                        .foregroundStyle(.white)
+                        .padding(50)
+                        .background(Color.blue)
+                        .clipShape(Circle())
+                        .offset(y: 10)
+                }
+                
+                .sheet(isPresented: $showNewCoup) {
+                    NewCoupView(companyName: "", expDate: .now, couponList: $couponList )
+                }
+                
             }
             
-            .sheet(isPresented: $showNewCoup) {
-                NewCoupView(companyName: "", expDate: .now)
-            }
-        
-        }
-            
-//        if showNewCoup{
-//            NewCoupView(companyName: "", expDate: .now)
+            //        if showNewCoup{
+            //            NewCoupView(companyName: "", expDate: .now)
         }
         
     }
+}
 //}
 
 
 
 #Preview {
     ContentView()
-        .modelContainer(for: Coupon.self, inMemory: true)
 }

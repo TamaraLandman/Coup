@@ -10,6 +10,9 @@ import SwiftUI
 struct NewCoupView: View {
     @State var companyName: String
     @State var expDate: Date
+    @Binding var couponList: [Coupon]
+    @Environment(\.dismiss) var dismiss
+    
     var body: some View {
         VStack{
             Text("Company Name:")
@@ -23,8 +26,10 @@ struct NewCoupView: View {
                 .datePickerStyle(.automatic)
                 .padding()
                 .padding()
+            
             Button(action: {
-                
+                self.addCoupon(expDate: self.expDate, companyName: self.companyName)
+                dismiss()
             }) {
                 Text("Add")
             }
@@ -33,10 +38,19 @@ struct NewCoupView: View {
             .background(Color(.blue))
             .foregroundStyle(.white)
             .cornerRadius(30)
-        }
+            }
+
     }
+    
+    private func addCoupon(expDate: Date, companyName: String){
+        let coupon = Coupon(expDate: expDate, companyName: companyName)
+        couponList.append(coupon)
+        print("Completed")
+        
+    }
+    
 }
 
 #Preview {
-    NewCoupView(companyName:"Apple", expDate: .now)
+    NewCoupView(companyName:"Apple", expDate: .now, couponList: .constant([]))
 }

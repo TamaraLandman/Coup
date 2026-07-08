@@ -10,9 +10,10 @@ import SwiftData
 
 
 @Model
-class Coupon {
+class Coupon: Identifiable {
     var expDate: Date
     var companyName : String
+    var id = UUID()
     
     init(expDate: Date, companyName : String) {
         self.expDate = expDate
